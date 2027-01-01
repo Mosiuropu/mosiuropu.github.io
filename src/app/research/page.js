@@ -276,7 +276,7 @@ export default function ResearchStatementPage() {
               },
               {
                 area: 'Scientific Communication',
-                items: ['7 peer-reviewed publications (SCIE + Scopus)', 'Q1 journal manuscript preparation', 'Research project management (PI)', 'Grant proposal writing (BARI)', 'International collaboration (BD–AU)'],
+                items: ['8 peer-reviewed publications (SCIE + Scopus)', 'Q1 journal manuscript preparation', 'Research project management (PI)', 'Grant proposal writing (BARI)', 'International collaboration (BD–AU)'],
               },
             ].map((cat) => (
               <div key={cat.area} style={{

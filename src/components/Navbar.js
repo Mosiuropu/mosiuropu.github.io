@@ -27,6 +27,7 @@ export default function Navbar() {
     { href: '/#about', label: 'About' },
     { href: '/#experience', label: 'Experience' },
     { href: '/portfolio', label: 'Research' },
+    { href: '/portfolio#tools', label: 'Tools' },
     { href: '/publications', label: 'Publications' },
     { href: '/research', label: 'Statement' },
     { href: '/#contact', label: 'Contact' },
