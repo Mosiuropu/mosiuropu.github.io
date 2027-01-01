@@ -86,14 +86,24 @@ function Hero() {
         <div
           style={{
             position: 'absolute',
-            top: '50%',
+            inset: 0,
+            backgroundImage:
+              'linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)',
+            backgroundSize: '72px 72px',
+            maskImage: 'radial-gradient(ellipse 70% 60% at 50% 45%, black 20%, transparent 75%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 70% 60% at 50% 45%, black 20%, transparent 75%)',
+            opacity: 0.55,
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            bottom: '12%',
             left: '50%',
-            transform: 'translate(-50%, -50%)',
-            width: '800px',
-            height: '800px',
-            background:
-              'radial-gradient(circle, rgba(255,255,255,0.015) 0%, transparent 60%)',
-            borderRadius: '50%',
+            transform: 'translateX(-50%)',
+            width: '60%',
+            height: '1px',
+            background: 'linear-gradient(90deg, transparent, var(--border-strong), transparent)',
           }}
         />
       </div>
@@ -186,20 +196,34 @@ function Hero() {
           <Link
             href="/portfolio"
             style={{
-              padding: '14px 32px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '10px',
+              padding: '15px 34px',
               borderRadius: '9999px',
               background: 'var(--accent)',
               color: 'white',
               fontSize: '14px',
               fontWeight: '600',
               textDecoration: 'none',
-              transition: 'all 0.2s',
+              transition: 'all 0.25s ease',
               border: 'none',
+              boxShadow: '0 14px 30px -14px rgba(22, 101, 52, 0.65)',
             }}
-            onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.9')}
-            onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform = 'translateY(-2px)'
+              e.currentTarget.style.boxShadow = '0 20px 36px -14px rgba(22, 101, 52, 0.75)'
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = 'translateY(0)'
+              e.currentTarget.style.boxShadow = '0 14px 30px -14px rgba(22, 101, 52, 0.65)'
+            }}
           >
             View Research
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14" />
+              <path d="M13 6l6 6-6 6" />
+            </svg>
           </Link>
         </div>
 
@@ -219,27 +243,35 @@ function Hero() {
             { num: '8', label: 'Peer-Reviewed' },
             { num: '5', label: 'Research Projects' },
             { num: '10+', label: 'Crop Species' },
-          ].map((stat) => (
-            <div key={stat.label} style={{ textAlign: 'center' }}>
+          ].map((stat, i) => (
+            <div
+              key={stat.label}
+              style={{
+                textAlign: 'center',
+                paddingLeft: i === 0 ? 0 : '56px',
+                borderLeft: i === 0 ? 'none' : '1px solid var(--border)',
+              }}
+            >
               <p
                 style={{
-                  fontSize: '2.2rem',
+                  fontSize: '2.3rem',
                   fontWeight: 700,
                   color: 'var(--text-primary)',
                   letterSpacing: '-0.04em',
                   lineHeight: 1,
-                  marginBottom: '6px',
+                  marginBottom: '8px',
+                  fontVariantNumeric: 'tabular-nums',
                 }}
               >
                 {stat.num}
               </p>
               <p
                 style={{
-                  fontSize: '12px',
-                  color: 'var(--text-quaternary)',
+                  fontSize: '11px',
+                  color: 'var(--text-tertiary)',
                   textTransform: 'uppercase',
-                  letterSpacing: '0.06em',
-                  fontWeight: '500',
+                  letterSpacing: '0.1em',
+                  fontWeight: '600',
                 }}
               >
                 {stat.label}
